@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPredict AI · Student Marks Prediction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L24 7.5L13 13L2 7.5L13 2Z" fill="currentColor"/>
+          <path d="M6.5 10.5V17C6.5 17 9 20 13 20C17 20 19.5 17 19.5 17V10.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 8V15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">EduPredict <span class="brand-accent">AI</span></span>
+    </div>
+    <nav class="site-nav">
+      <a href="#predict-section">Predict</a>
+      <a href="#result-section" id="nav-result" class="disabled">Result</a>
+      <a href="#history-section">History</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="predict-section">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Machine Learning · Random Forest Regressor</span>
+        <h1>Predict a student's<br><span class="highlight">final result</span> before the exam does.</h1>
+        <p class="hero-desc">
+          Enter internal marks, attendance and study habits — the model, trained on
+          4,000 simulated academic records, forecasts the likely final percentage,
+          grade and pass/fail outcome in real time.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">R&sup2; 0.85</span>
+            <span class="stat-label">Validation fit</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">±3.8</span>
+            <span class="stat-label">Mean error (marks)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">7</span>
+            <span class="stat-label">Input features</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-form-wrap">
+        <form id="predict-form" class="predict-card" autocomplete="off">
+          <div class="predict-card-head">
+            <h2>New Prediction</h2>
+            <span class="live-dot" title="Model ready"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="student_name">Student Name</label>
+              <input type="text" id="student_name" name="student_name" placeholder="e.g. Ayesha Khan" required>
+            </div>
+            <div class="field">
+              <label for="roll_number">Roll Number</label>
+              <input type="text" id="roll_number" name="roll_number" placeholder="e.g. 21-CS-045" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="semester">Semester</label>
+              <select id="semester" name="semester" required>
+                <option value="" disabled selected>Select semester</option>
+                <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
+                <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="attendance">Attendance (%)</label>
+              <input type="number" id="attendance" name="attendance" min="0" max="100" step="0.1" placeholder="e.g. 82" required>
+            </div>
+          </div>
+
+          <div class="section-divider">
+            <span>Subject-wise Internal Marks (out of 100)</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="maths">Mathematics</label>
+              <input type="number" id="maths" name="maths" min="0" max="100" step="0.1" required>
+            </div>
+            <div class="field">
+              <label for="science">Science</label>
+              <input type="number" id="science" name="science" min="0" max="100" step="0.1" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="english">English</label>
+              <input type="number" id="english" name="english" min="0" max="100" step="0.1" required>
+            </div>
+            <div class="field">
+              <label for="computer_science">Computer Science</label>
+              <input type="number" id="computer_science" name="computer_science" min="0" max="100" step="0.1" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="social_studies">Social Studies</label>
+              <input type="number" id="social_studies" name="social_studies" min="0" max="100" step="0.1" required>
+            </div>
+            <div class="field">
+              <label for="study_hours">Avg. Study Hours / day</label>
+              <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 3.5" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-predict">
+            <span class="btn-label">Predict Result</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+          <p class="form-error" id="form-error" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="result-section" id="result-section">
+    <div class="result-wrap" id="result-wrap" hidden>
+      <div class="ticket" id="ticket">
+        <div class="ticket-top">
+          <div class="ticket-header">
+            <span class="ticket-eyebrow">Predicted Report Card</span>
+            <h3 id="res-name">—</h3>
+            <div class="ticket-meta">
+              <span><strong>Roll No.</strong> <span id="res-roll">—</span></span>
+              <span><strong>Semester</strong> <span id="res-sem">—</span></span>
+              <span><strong>Date</strong> <span id="res-date">—</span></span>
+            </div>
+          </div>
+          <div class="ticket-marks">
+            <table class="marks-table">
+              <thead><tr><th>Subject</th><th>Marks</th></tr></thead>
+              <tbody id="res-subjects"></tbody>
+            </table>
+            <div class="mini-metrics">
+              <div><span>Attendance</span><strong id="res-attendance">—</strong></div>
+              <div><span>Study Hrs/day</span><strong id="res-studyhours">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-perforation" aria-hidden="true"></div>
+
+        <div class="ticket-bottom">
+          <div class="grade-block">
+            <span class="grade-label">Predicted Grade</span>
+            <span class="grade-badge" id="res-grade">—</span>
+          </div>
+          <div class="pct-block">
+            <span class="pct-label">Predicted Percentage</span>
+            <span class="pct-value" id="res-pct">—%</span>
+          </div>
+          <div class="status-block">
+            <span class="status-label">Status</span>
+            <span class="status-badge" id="res-status">—</span>
+          </div>
+        </div>
+
+        <div class="ticket-remarks">
+          <strong>Remarks:</strong> <span id="res-remarks">—</span>
+        </div>
+
+        <div class="ticket-actions">
+          <button id="download-pdf-btn" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3V16M12 16L7 11M12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Download PDF Result
+          </button>
+          <button id="new-prediction-btn" class="btn-ghost">New Prediction</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history-section" id="history-section">
+    <div class="history-inner">
+      <div class="history-head">
+        <div>
+          <span class="eyebrow">Records</span>
+          <h2>Prediction History</h2>
+          <p class="muted">Every prediction is stored to <code>predictions_history.csv</code> and listed below.</p>
+        </div>
+        <div class="history-actions">
+          <input type="search" id="history-search" placeholder="Search name or roll no...">
+          <button id="clear-history-btn" class="btn-ghost btn-danger">Clear History</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="history-table" id="history-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll No.</th>
+              <th>Sem</th>
+              <th>Predicted %</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>PDF</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr class="empty-row"><td colspan="8">No predictions yet. Run one above to see it here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>EduPredict AI · Built with Python (Flask + scikit-learn), HTML, CSS &amp; JavaScript.</p>
+  <p class="muted">Predictions are model-based estimates for guidance only, not official results.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

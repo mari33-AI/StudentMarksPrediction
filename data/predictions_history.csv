@@ -1,0 +1,2 @@
+id,timestamp,student_name,roll_number,semester,maths,science,english,computer_science,social_studies,attendance,study_hours,predicted_percentage,grade,status,remarks
+6c01b71dfa,2026-07-10 18:53:38,mariyam,195,6th,50.0,55.0,60.0,65.0,50.0,75.0,3.0,50.03,C,Pass,"Satisfactory performance. Needs more consistent practice to improve the score. Focus more on Maths, the weakest scoring area."
